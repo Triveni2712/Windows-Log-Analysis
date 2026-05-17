@@ -1,0 +1,100 @@
+SOC Learning Notes — Windows Log Analysis
+
+What I Learned:
+
+1. Windows Security Logs
+   Windows stores security-related activities inside Security Logs. These logs help SOC analysts investigate authentication events, suspicious activity, and system behavior.
+
+2. Event ID
+   Event IDs identify specific security activities in Windows.
+
+Examples:
+
+* 4624 → Successful Login
+* 4625 → Failed Login
+* 4672 → Special Privileges Assigned
+* 4688 → Process Creation
+
+3. Event ID 4625
+   Event ID 4625 indicates a failed authentication attempt.
+
+This event is generated when:
+
+* wrong password entered
+* invalid username used
+* authentication fails
+
+SOC analysts monitor Event ID 4625 to detect:
+
+* brute-force attacks
+* password spraying
+* unauthorized access attempts
+
+4. Logon Type
+   Logon Type explains HOW the login happened.
+
+Important Logon Types:
+
+* Type 2 → Interactive Local Login
+* Type 3 → Network Login
+* Type 10 → Remote Desktop (RDP) Login
+
+5. Logon Type 2
+   Logon Type 2 means credentials were entered directly on the same machine using keyboard input.
+
+Examples:
+
+* laptop login
+* desktop login
+* local workstation login
+
+This usually indicates local user activity.
+
+6. Source Network Address
+   Source Network Address shows where the authentication request originated.
+
+Example:
+127.0.0.1
+
+Meaning:
+
+* localhost
+* same machine
+* local system activity
+
+7. SOC Investigation Workflow
+   SOC analysts investigate logs by:
+
+* identifying Event IDs
+* filtering logs
+* checking source IPs
+* analyzing logon types
+* determining whether activity is normal or suspicious
+
+8. Important SOC Mindset
+   SOC analysts do not treat every event as an attack.
+
+They analyze:
+
+* context
+* frequency
+* source
+* behavior patterns
+* authentication method
+
+9. Key Understanding
+   Logs are important because they help analysts understand:
+
+* what happened
+* who performed the action
+* where activity originated
+* how authentication occurred
+* whether activity appears malicious
+
+10. Practical Skills Learned
+
+* Windows Event Viewer
+* Security Log Analysis
+* Event Filtering
+* Failed Login Investigation
+* Basic SOC Investigation Workflow

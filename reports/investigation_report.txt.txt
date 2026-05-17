@@ -1,0 +1,28 @@
+Windows Failed Login Investigation Report
+
+Objective:
+Investigate failed authentication activity using Windows Event Viewer and analyze Event ID 4625.
+
+Event Details:
+
+* Event ID: 4625
+* Event Type: Failed Login Attempt
+* Logon Type: 2 (Interactive Login)
+* Source IP Address: 127.0.0.1
+* Failure Reason: Unknown user name or bad password
+
+Analysis:
+The investigation identified a failed authentication attempt recorded in Windows Security Logs.
+
+The event was generated on the local machine and filtered using Event Viewer.
+
+The source IP address 127.0.0.1 indicates the login request originated from the same system (localhost).
+
+Logon Type 2 indicates an interactive local login where credentials were entered directly using keyboard input on the same machine.
+
+The failure reason indicates incorrect authentication credentials were used during the login attempt.
+
+No indicators of remote attack, brute-force activity, or unauthorized external access were identified during analysis.
+
+Conclusion:
+This investigation demonstrates how Windows records failed authentication attempts and how SOC analysts analyze authentication-related security events using Windows Event Viewer.
